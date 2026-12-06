@@ -5,6 +5,13 @@ import vm from "node:vm";
 import {createHash} from 'node:crypto';
 
 const source = fs.readFileSync(new URL("../checkout/checkout.js", import.meta.url), "utf8");
+test("public pricing and both checkout pages show the same annual base amount", () => {
+  for (const file of ["../index.html", "../checkout/index.html", "../checkout/live-test/index.html"]) {
+    const html = fs.readFileSync(new URL(file, import.meta.url), "utf8");
+    assert.match(html, /\$15\.99\s*<span>\s*\/ year \(USD\)<\/span>/, file);
+    assert.doesNotMatch(html, /\$19\.99/, file);
+  }
+});
 test('annual checkout price suffix stays inline without wrapping',()=>{
   const css=fs.readFileSync(new URL('../styles.css',import.meta.url),'utf8');
   assert.match(css,/\.checkout-price\s*\{[^}]*white-space:\s*nowrap/);

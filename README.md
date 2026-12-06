@@ -2,7 +2,7 @@
 
 Product, pricing, policies, and support for the **Save to Google Photos Album** Chrome extension, published with GitHub Pages.
 
-The public pricing is Basic plan (free) and optional Plus plan (USD $19.99/year), with a
+The public pricing is Basic plan (free) and optional Plus plan (USD $15.99/year), with a
 14-day trial once per eligible Google account. Start an upgrade from the signed-in
 extension. The public checkout uses Paddle Live only; the backend remains the
 authority for purchase availability and one-trial eligibility. Website copy does
