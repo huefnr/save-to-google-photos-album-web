@@ -52,10 +52,9 @@ try {
         assert.equal(await supportCopy.getByRole('link', { name: 'reporting an issue', exact: true }).getAttribute('href'), 'support/');
         const introGap = await page.evaluate(() => document.querySelector("main h1").getBoundingClientRect().top - document.querySelector(".site-header").getBoundingClientRect().bottom);
         assert.ok(introGap >= 16 && introGap <= 32, `Homepage intro gap: ${introGap}`);
-        await page.getByRole("heading", { name: "Plans", exact: true }).waitFor();
-        assert.match(await page.locator("#plans").innerText(), /14-day free trial/);
-        assert.match(await page.locator("#plans").innerText(), /Upgrade to Plus plan from the extension after signing in/);
-        assert.match(await page.locator("#plans").innerText(), /15\.99/);
+        await page.getByRole("heading", { name: "Free at Launch", exact: true }).waitFor();
+        assert.match(await page.locator("#plans").innerText(), /No subscription, payment details, or promo code required/);
+        assert.doesNotMatch(await page.locator("#plans").innerText(), /15\.99|free trial/);
         assert.equal(await page.locator("#faq").count(), 0);
         assert.equal(await page.locator(".operator-note").innerText(), "Developed and operated by Autonomous Affairs");
         await page.locator('footer a[href="faq/"]').click();
@@ -101,11 +100,9 @@ try {
       }
       if (pathname === "/support/") assert.equal(await page.getByRole('link', { name: 'Frequently Asked Questions', exact: true }).getAttribute('href'), '../faq/');
       if (pathname === "/checkout/") {
-        assert.equal(await page.locator("h1").innerText(), "Save to Google Photos Album Plus Plan");
-        assert.match(await page.locator("#status").innerText(), /Open checkout from the extension's Manage Plan page/);
-        const config = await page.evaluate(() => window.SAVE_TO_ALBUM_CHECKOUT);
-        assert.equal(config.environment, "live");
-        assert.match(config.clientToken, /^live_[a-z0-9]+$/);
+        await page.goto(base + pathname + "?_ptxn=txn_not_a_real_transaction");
+        assert.equal(await page.locator("h1").innerText(), "No Checkout Needed");
+        assert.equal(await page.locator("script[src]").count(), 0);
         assert.equal(await page.locator('#test-mode').count(), 0);
       }
       if (pathname === "/checkout/live-test/") {
@@ -125,7 +122,7 @@ try {
     assert.deepEqual(faults, []);
     await page.close();
   }
-  console.log(`${checks} page/viewport checks passed; links, image loading, pricing and Live-only public checkout entry verified. Screenshots: ${output}`);
+  console.log(`${checks} page/viewport checks passed; links, images, free launch copy and closed public checkout verified. Screenshots: ${output}`);
 } finally {
   if (browser) await browser.close();
   await new Promise(resolve => server.close(resolve));
