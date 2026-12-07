@@ -5,12 +5,15 @@ import vm from "node:vm";
 import {createHash} from 'node:crypto';
 
 const source = fs.readFileSync(new URL("../checkout/checkout.js", import.meta.url), "utf8");
-test("public pricing and both checkout pages show the same annual base amount", () => {
-  for (const file of ["../index.html", "../checkout/index.html", "../checkout/live-test/index.html"]) {
-    const html = fs.readFileSync(new URL(file, import.meta.url), "utf8");
-    assert.match(html, /\$15\.99\s*<span>\s*\/ year \(USD\)<\/span>/, file);
-    assert.doesNotMatch(html, /\$19\.99/, file);
-  }
+test("public checkout is closed and isolated checkout retains the paid baseline", () => {
+  const home = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const checkout = fs.readFileSync(new URL("../checkout/index.html", import.meta.url), "utf8");
+  const isolated = fs.readFileSync(new URL("../checkout/live-test/index.html", import.meta.url), "utf8");
+  assert.match(home, /No subscription, payment details, or promo code required/);
+  assert.match(checkout, /No Checkout Needed/);
+  assert.doesNotMatch(home + checkout, /\$15\.99|14-day free trial|cdn\.paddle\.com/);
+  assert.doesNotMatch(checkout, /<script\b/);
+  assert.match(isolated, /\$15\.99\s*<span>\s*\/ year \(USD\)<\/span>/);
 });
 test('annual checkout price suffix stays inline without wrapping',()=>{
   const css=fs.readFileSync(new URL('../styles.css',import.meta.url),'utf8');
@@ -87,7 +90,7 @@ test('unknown environments or mismatched tokens cannot initialize Paddle', () =>
   }
 });
 test('checkout config and execution scripts use content-hashed cache revisions', () => {
-  for (const page of ['../checkout/index.html', '../checkout/live-test/index.html']) {
+  for (const page of ['../checkout/live-test/index.html']) {
     const html = fs.readFileSync(new URL(page, import.meta.url), 'utf8');
     for (const match of html.matchAll(/<script src="((?:\.\.\/)?(?:config|checkout)\.js)\?v=([a-f0-9]{12})"><\/script>/g)) {
       const bytes = fs.readFileSync(new URL(match[1], new URL(page, import.meta.url)));
