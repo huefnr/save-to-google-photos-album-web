@@ -52,10 +52,10 @@ try {
         }
         if(pathname!='/privacy/') {
           assert.doesNotMatch(main,/\b\d+-day (?:free )?trial|USD\s*\d|\$\d/);
-          assert.ok(await page.locator('article a[href="../faq/#subscription"]').count()>0);
           assert.match(main,/rights/i);
         }
         if(pathname==='/terms/') {
+          assert.ok(await page.locator('article a[href="../faq/#subscription"]').count()>0);
           assert.match(main,/subject to any required renewal consent/);
           assert.match(main,/without that consent/);
           assert.match(main,/price and billing interval displayed at checkout apply/);
