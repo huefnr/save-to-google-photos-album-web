@@ -9,7 +9,7 @@ test("public checkout is closed and isolated checkout retains the paid baseline"
   const home = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
   const checkout = fs.readFileSync(new URL("../checkout/index.html", import.meta.url), "utf8");
   const isolated = fs.readFileSync(new URL("../checkout/live-test/index.html", import.meta.url), "utf8");
-  assert.match(home, /No subscription, payment details, or promo code required/);
+  assert.doesNotMatch(home, /#plans|free at launch|already have a subscription/i);
   assert.match(checkout, /No Checkout Needed/);
   assert.doesNotMatch(home + checkout, /\$15\.99|14-day free trial|cdn\.paddle\.com/);
   assert.doesNotMatch(checkout, /<script\b/);

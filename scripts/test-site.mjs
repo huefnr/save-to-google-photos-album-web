@@ -52,9 +52,9 @@ try {
         assert.equal(await supportCopy.getByRole('link', { name: 'reporting an issue', exact: true }).getAttribute('href'), 'support/');
         const introGap = await page.evaluate(() => document.querySelector("main h1").getBoundingClientRect().top - document.querySelector(".site-header").getBoundingClientRect().bottom);
         assert.ok(introGap >= 16 && introGap <= 32, `Homepage intro gap: ${introGap}`);
-        await page.getByRole("heading", { name: "Free at Launch", exact: true }).waitFor();
-        assert.match(await page.locator("#plans").innerText(), /No subscription, payment details, or promo code required/);
-        assert.doesNotMatch(await page.locator("#plans").innerText(), /15\.99|free trial/);
+        assert.equal(await page.locator(".demo-media img").getAttribute("src"), "assets/right-click-menu-flowers.png");
+        assert.equal(await page.locator('a[href="#plans"], #plans').count(), 0);
+        assert.doesNotMatch(await page.locator("main").innerText(), /free at launch|subscription|paddle|promo code/i);
         assert.equal(await page.locator("#faq").count(), 0);
         assert.equal(await page.locator(".operator-note").innerText(), "Developed and operated by Autonomous Affairs");
         await page.locator('footer a[href="faq/"]').click();
@@ -77,7 +77,7 @@ try {
           "Will I Lose My Saved Images If I Uninstall the Extension?"
         ]) await faq.getByRole("heading", { name: question, exact: true }).waitFor();
         assert.equal(await faq.locator('a[href="../privacy/"]').count(), 1);
-        assert.equal(await faq.locator('a[href="../#plans"]').count(), 1);
+        assert.equal(await faq.locator('a[href="../#plans"]').count(), 0);
         assert.equal(await page.locator('section[aria-labelledby="existing-albums"] ol > li').count(), 3);
         assert.equal(await page.locator('section[aria-labelledby="refund-request"] ol > li').count(), 3);
         assert.match(await faq.innerText(), /Delete only the old album, not its photos or videos/);

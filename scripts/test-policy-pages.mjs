@@ -52,7 +52,7 @@ try {
         }
         if(pathname!='/privacy/') {
           assert.doesNotMatch(main,/\b\d+-day (?:free )?trial|USD\s*\d|\$\d/);
-          assert.ok(await page.locator('article a[href="../#plans"]').count()>0);
+          assert.ok(await page.locator('article a[href="../faq/#subscription"]').count()>0);
           assert.match(main,/rights/i);
         }
         if(pathname==='/terms/') {
