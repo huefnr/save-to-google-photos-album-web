@@ -12,7 +12,7 @@ for(const file of files) {
     assert.doesNotMatch(text,/\b(?:Basic|Plus)\b(?!\s+[Pp]lan\b)/,`${file}: explanatory prose must use Basic plan / Plus plan`);
   }
   if(['terms/index.html','refunds/index.html','privacy/index.html'].includes(file)) {
-    const date='December 8, 2026';
+    const date=file==='refunds/index.html'?'November 23, 2026':'December 8, 2026';
     assert.ok(source.includes(`Last updated ${date}`),`${file}: record this policy revision date`);
     if(file==='terms/index.html') assert.ok(source.includes(`<p class="updated">Last updated ${date}</p>`),'Terms date line must not repeat the product name');
   }

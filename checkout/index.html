@@ -7,6 +7,8 @@
     <link rel="stylesheet" href="../styles.css?v=5e6a2d0b78b3">
     <meta name="robots" content="noindex">
     <title>Secure Checkout | Save to Google Photos Album</title>
+    <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+    <script src="config.js?v=b755499bde01"></script>
   </head>
   <body class="checkout-page">
     <header class="site-header">
@@ -17,18 +19,23 @@
 
     <main class="checkout-shell">
       <section class="checkout-copy">
-        <h1>No Checkout Needed</h1>
-        <p>New subscriptions are closed during the free launch. Sign in to the extension to save to your app-created albums.</p>
+        <p class="eyebrow">Secure checkout</p>
+        <h1>Save to Google Photos Album Plus Plan</h1>
+        <p>Unlock every album created through the extension for one Google account.</p>
       </section>
 
-      <section class="checkout-panel" aria-label="Existing subscriptions">
-        <p>If you already have a subscription, manage it from the extension, your Paddle receipt, or <a href="https://paddle.net/">Paddle Buyer Support</a>.</p>
+      <section class="checkout-panel" aria-labelledby="checkout-price">
+        <p id="checkout-price" class="checkout-price">$15.99 <span>/ year (USD)</span></p>
+        <p>14-day free trial for eligible new subscribers. Then billed annually. Cancel anytime.</p>
+        <p class="renewal-disclosure">Payment details required. One trial per Google account. Renews automatically each year until canceled, subject to any required renewal consent. Local pricing and tax treatment vary by location. Your final price is shown at checkout, along with applicable tax and the first billing date. <a href="../terms/">Terms</a></p>
+        <p id="status" class="checkout-status" role="status">Preparing secure checkout...</p>
         <p class="checkout-links"><a href="../terms/">Terms and Conditions</a> &middot; <a href="../privacy/">Privacy Policy</a> &middot; <a href="../refunds/">Refund Policy</a></p>
       </section>
     </main>
     <footer class="home-footer">
-      <nav aria-label="Footer navigation"><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="../refunds/">Refunds</a><a href="../support/">Support</a></nav>
+      <nav aria-label="Footer navigation"><a href="../#plans">Pricing</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="../refunds/">Refunds</a><a href="../support/">Support</a></nav>
       <p>This extension is not affiliated with or endorsed by Google. Google Photos is a trademark of Google LLC.</p>
     </footer>
+    <script src="checkout.js?v=d6591969898f"></script>
   </body>
 </html>

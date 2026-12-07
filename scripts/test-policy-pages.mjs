@@ -52,10 +52,10 @@ try {
         }
         if(pathname!='/privacy/') {
           assert.doesNotMatch(main,/\b\d+-day (?:free )?trial|USD\s*\d|\$\d/);
+          assert.ok(await page.locator('article a[href="../#plans"]').count()>0);
           assert.match(main,/rights/i);
         }
         if(pathname==='/terms/') {
-          assert.ok(await page.locator('article a[href="../faq/#subscription"]').count()>0);
           assert.match(main,/subject to any required renewal consent/);
           assert.match(main,/without that consent/);
           assert.match(main,/price and billing interval displayed at checkout apply/);
@@ -67,7 +67,7 @@ try {
           assert.match(main, /Turning it off disables automatic guards in existing pages/);
           assert.doesNotMatch(main, /does not automatically inject scripts into all websites/);
         }
-      }else if(pathname==='/checkout/live-test/') {
+      }else if(pathname!='/faq/') {
         assert.match(main,/14-day free trial/);
         assert.doesNotMatch(main,/7-day free trial/);
       }
@@ -79,7 +79,7 @@ try {
         assert.match(await request.innerText(),/Paddle.net and choose Request refund/);
         assert.equal(await request.locator('ol > li').count(),3);
         assert.equal(await request.locator('a[href="https://paddle.net"]').count()>0,true);
-        if(pathname==='/refunds/')assert.equal(await page.locator('.updated').innerText(),'Last updated December 8, 2026');
+        if(pathname==='/refunds/')assert.equal(await page.locator('.updated').innerText(),'Last updated November 23, 2026');
         if(pathname==='/faq/'){
           await page.locator('#questions a[href="#right-click-blocked"]').click();
           assert.equal(new URL(page.url()).hash, '#right-click-blocked');

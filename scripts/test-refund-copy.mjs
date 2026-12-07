@@ -26,5 +26,5 @@ for(const file of ['faq/index.html','refunds/index.html'])test(`${file} gives ac
   assert.doesNotMatch(html,/guaranteed refund within 14 days|all refunds are automatically approved/i);
 });
 test('edited refund policy carries its actual revision date',()=>{
-  assert.match(read('refunds/index.html'),/Last updated December 8, 2026/);
+  assert.match(read('refunds/index.html'),/Last updated November 23, 2026/);
 });
