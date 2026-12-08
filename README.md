@@ -2,11 +2,13 @@
 
 Product, pricing, policies, and support for the **Save to Google Photos Album** Chrome extension, published with GitHub Pages.
 
-This branch is for the free launch. New customers sign in to the extension
-without payment details. The public checkout page does not execute Paddle.js.
-Existing subscriptions are still managed in Paddle. The release must be
-coordinated with the Worker enablement and verified against the Store build;
-website copy alone does not enable free access or disable provider billing.
+The public pricing is Basic plan (free) and optional Plus plan (USD $12.99/year), with a
+14-day trial once per eligible Google account. Start an upgrade from the signed-in
+extension. The public checkout uses Paddle Live only; the backend remains the
+authority for purchase availability and one-trial eligibility. Website copy does
+not enable purchasing or prove that billing rollout checks have passed.
+Local pricing and tax treatment vary by customer location, and the final price
+is shown at checkout.
 
 - Home: https://save-to-album.com/
 - FAQ: https://save-to-album.com/faq/

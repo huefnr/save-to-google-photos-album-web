@@ -56,7 +56,7 @@ try {
         await page.getByRole("heading", { name: "Plans", exact: true }).waitFor();
         assert.match(await page.locator("#plans").innerText(), /14-day free trial/);
         assert.match(await page.locator("#plans").innerText(), /Upgrade to Plus plan from the extension after signing in/);
-        assert.match(await page.locator("#plans").innerText(), /15\.99/);
+        assert.match(await page.locator("#plans").innerText(), /12\.99/);
         assert.equal(await page.locator("#faq").count(), 0);
         assert.equal(await page.locator(".operator-note").innerText(), "Developed and operated by Autonomous Affairs");
         await page.locator('footer a[href="faq/"]').click();
