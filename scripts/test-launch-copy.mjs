@@ -17,11 +17,11 @@ for(const file of files) {
     if(file==='terms/index.html') assert.ok(source.includes(`<p class="updated">Last updated ${date}</p>`),'Terms date line must not repeat the product name');
   }
   const albumCopy = {
-    'index.html': /up to 5 active app-created albums/,
-    'faq/index.html': /up to 5 app-created albums at a time/,
-    'terms/index.html': /up to 5 active save destinations/,
-    'refunds/index.html': /up to 5 app-created albums/,
-    'privacy/index.html': /up to 5 active; older selections/
+    'index.html': /Create and save to up to 5 albums/,
+    'faq/index.html': /delete an extension-created album/,
+    'terms/index.html': /maximum of 5 albums created through the extension/,
+    'refunds/index.html': /limit of 5 extension-created albums/,
+    'privacy/index.html': /no longer lets you select and submit an album list/
   }[file];
   if(albumCopy) assert.match(source,albumCopy,`${file}: disclose the active Basic limit`);
   if(process.env.PUBLIC_LAUNCH==='1') {
