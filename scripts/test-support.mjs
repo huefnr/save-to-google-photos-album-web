@@ -30,7 +30,7 @@ test("latest owner form has one combined question and exactly two draft actions"
   assert.doesNotMatch(html + source, /contact@autonomousaffairs\.com/);
   const privacy = fs.readFileSync(new URL("../privacy/index.html", import.meta.url), "utf8");
   assert.doesNotMatch(privacy, /contact@autonomousaffairs\.com/);
-  assert.match(privacy, /Last updated December 8, 2026/);
+  assert.match(privacy, /Last updated December 11, 2026/);
 });
 
 test("Open Email Draft generates a fixed recipient, subject and encoded combined message without sending", () => {

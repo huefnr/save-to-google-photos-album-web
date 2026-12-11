@@ -61,7 +61,7 @@ try {
           assert.match(main,/price and billing interval displayed at checkout apply/);
         }
         if(pathname==='/privacy/') {
-          assert.match(main, /Last updated December 8, 2026/);
+          assert.match(main, /Last updated December 11, 2026/);
           assert.match(main, /Automatically Unblock Right-Click/);
           assert.match(main, /off by default/);
           assert.match(main, /Turning it off disables automatic guards in existing pages/);
@@ -79,7 +79,7 @@ try {
         assert.match(await request.innerText(),/Paddle.net and choose Request refund/);
         assert.equal(await request.locator('ol > li').count(),3);
         assert.equal(await request.locator('a[href="https://paddle.net"]').count()>0,true);
-        if(pathname==='/refunds/')assert.equal(await page.locator('.updated').innerText(),'Last updated November 23, 2026');
+        if(pathname==='/refunds/')assert.equal(await page.locator('.updated').innerText(),'Last updated December 11, 2026');
         if(pathname==='/faq/'){
           await page.locator('#questions a[href="#right-click-blocked"]').click();
           assert.equal(new URL(page.url()).hash, '#right-click-blocked');

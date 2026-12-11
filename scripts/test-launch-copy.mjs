@@ -12,10 +12,18 @@ for(const file of files) {
     assert.doesNotMatch(text,/\b(?:Basic|Plus)\b(?!\s+[Pp]lan\b)/,`${file}: explanatory prose must use Basic plan / Plus plan`);
   }
   if(['terms/index.html','refunds/index.html','privacy/index.html'].includes(file)) {
-    const date=file==='refunds/index.html'?'November 23, 2026':'December 8, 2026';
+    const date='December 11, 2026';
     assert.ok(source.includes(`Last updated ${date}`),`${file}: record this policy revision date`);
     if(file==='terms/index.html') assert.ok(source.includes(`<p class="updated">Last updated ${date}</p>`),'Terms date line must not repeat the product name');
   }
+  const albumCopy = {
+    'index.html': /up to 5 active app-created albums/,
+    'faq/index.html': /up to 5 app-created albums at a time/,
+    'terms/index.html': /up to 5 active save destinations/,
+    'refunds/index.html': /up to 5 app-created albums/,
+    'privacy/index.html': /up to 5 active; older selections/
+  }[file];
+  if(albumCopy) assert.match(source,albumCopy,`${file}: disclose the active Basic limit`);
   if(process.env.PUBLIC_LAUNCH==='1') {
     const visible=source.replace(/<[^>]*>/g,' ');
     assert.doesNotMatch(visible,/not live yet|not yet (?:live|open|available)|coming soon|planned (?:product|paid service|subscription|service|for users)|when (?:the )?Plus(?: plan)? launches|when (?:the )?Plus(?: plan)? becomes available/i,`${file}: remove prelaunch promises before launch`);
