@@ -19,9 +19,9 @@ for(const file of files) {
   const albumCopy = {
     'index.html': /Create and save to up to 5 albums/,
     'faq/index.html': /delete an extension-created album/,
-    'terms/index.html': /maximum of 5 albums created through the extension/,
+    'terms/index.html': /confirm the choice once per ended subscription/,
     'refunds/index.html': /limit of 5 extension-created albums/,
-    'privacy/index.html': /no longer lets you select and submit an album list/
+    'privacy/index.html': /prevent a second confirmation for the same subscription/
   }[file];
   if(albumCopy) assert.match(source,albumCopy,`${file}: disclose the active Basic limit`);
   if(process.env.PUBLIC_LAUNCH==='1') {
